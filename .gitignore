@@ -1,8 +1,8 @@
 node_modules/
 dist/
 coverage/
-.env*
-.DS_Store
-playwright-report/
 test-results/
-tsconfig.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo

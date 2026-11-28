@@ -23,16 +23,19 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 22
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Run tests
-        run: npm test
+      - name: Test game logic and coverage
+        run: npm run test:coverage
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Build
         run: npm run build
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
